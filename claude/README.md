@@ -1,6 +1,6 @@
 # CUDA Python Architecture Documentation
 
-> **Generated:** 2025-10-19
+> **Generated:** 2025-10-20
 > **Purpose:** Comprehensive architecture documentation and annotated walkthroughs for the cuda-python repository
 
 ---
@@ -16,6 +16,10 @@ This directory contains detailed architecture documentation for the CUDA Python 
 
 All documentation follows the philosophy outlined in [Architecture.md](https://matklad.github.io/2021/02/06/ARCHITECTURE.md.html) by providing "literate code" - explanatory prose combined with inline code snippets and source references.
 
+**Documentation is organized into two main sections:**
+- **[cuda_core/](./cuda_core/)** - High-level Pythonic API (`cuda.core.experimental`)
+- **[cuda_bindings/](./cuda_bindings/)** - Low-level Cython bindings (`cuda.bindings`)
+
 ---
 
 ## Documentation Index
@@ -24,33 +28,35 @@ All documentation follows the philosophy outlined in [Architecture.md](https://m
 
 | Document | Description | Status |
 |----------|-------------|--------|
-| [ARCHITECTURE_cuda_core.md](./ARCHITECTURE_cuda_core.md) | Complete architecture of `cuda.core.experimental` high-level API | ✅ Complete |
-| ARCHITECTURE_cuda_bindings.md | Low-level bindings layer architecture | 🔄 Planned |
+| [cuda_core/ARCHITECTURE_cuda_core.md](./cuda_core/ARCHITECTURE_cuda_core.md) | Complete architecture of `cuda.core.experimental` high-level API | ✅ Complete |
+| [cuda_bindings/ARCHITECTURE_cuda_bindings.md](./cuda_bindings/ARCHITECTURE_cuda_bindings.md) | Low-level bindings layer architecture | ✅ Complete |
 | ARCHITECTURE_cuda_pathfinder.md | Library discovery and loading system | 🔄 Planned |
 
 ### Example Walkthroughs - cuda_core
 
 | Example | Walkthrough | Description | Status |
 |---------|-------------|-------------|--------|
-| [vector_add.py](../cuda_core/examples/vector_add.py) | [WALKTHROUGH_vector_add.md](./WALKTHROUGH_vector_add.md) | Complete end-to-end kernel launch pipeline | ✅ Complete |
-| [simple_multi_gpu_example.py](../cuda_core/examples/simple_multi_gpu_example.py) | [WALKTHROUGH_multi_gpu.md](./WALKTHROUGH_multi_gpu.md) | Multi-GPU programming with concurrent execution | ✅ Complete |
-| [cuda_graphs.py](../cuda_core/examples/cuda_graphs.py) | WALKTHROUGH_cuda_graphs.md | CUDA graph capture and replay | 🔄 Planned |
-| [memory_ops.py](../cuda_core/examples/memory_ops.py) | WALKTHROUGH_memory_ops.md | Memory allocation and operations | 🔄 Planned |
-| [saxpy.py](../cuda_core/examples/saxpy.py) | WALKTHROUGH_saxpy.md | Simple SAXPY operation | 🔄 Planned |
-| [jit_lto_fractal.py](../cuda_core/examples/jit_lto_fractal.py) | WALKTHROUGH_jit_lto.md | JIT compilation with LTO | 🔄 Planned |
+| [vector_add.py](../cuda_core/examples/vector_add.py) | [cuda_core/WALKTHROUGH_vector_add.md](./cuda_core/WALKTHROUGH_vector_add.md) | Complete end-to-end kernel launch pipeline | ✅ Complete |
+| [simple_multi_gpu_example.py](../cuda_core/examples/simple_multi_gpu_example.py) | [cuda_core/WALKTHROUGH_multi_gpu.md](./cuda_core/WALKTHROUGH_multi_gpu.md) | Multi-GPU programming with concurrent execution | ✅ Complete |
+| [cuda_graphs.py](../cuda_core/examples/cuda_graphs.py) | cuda_core/WALKTHROUGH_cuda_graphs.md | CUDA graph capture and replay | 🔄 Planned |
+| [memory_ops.py](../cuda_core/examples/memory_ops.py) | cuda_core/WALKTHROUGH_memory_ops.md | Memory allocation and operations | 🔄 Planned |
+| [saxpy.py](../cuda_core/examples/saxpy.py) | cuda_core/WALKTHROUGH_saxpy.md | Simple SAXPY operation | 🔄 Planned |
+| [jit_lto_fractal.py](../cuda_core/examples/jit_lto_fractal.py) | cuda_core/WALKTHROUGH_jit_lto.md | JIT compilation with LTO | 🔄 Planned |
 
 ### Test Walkthroughs - cuda_core
 
 | Test | Walkthrough | Description | Status |
 |------|-------------|-------------|--------|
-| [memory_ipc/test_memory_ipc.py](../cuda_core/tests/memory_ipc/test_memory_ipc.py) | [WALKTHROUGH_memory_ipc.md](./WALKTHROUGH_memory_ipc.md) | Inter-process GPU memory sharing via IPC | ✅ Complete |
+| [memory_ipc/test_memory_ipc.py](../cuda_core/tests/memory_ipc/test_memory_ipc.py) | [cuda_core/WALKTHROUGH_memory_ipc.md](./cuda_core/WALKTHROUGH_memory_ipc.md) | Inter-process GPU memory sharing via IPC | ✅ Complete |
 
 ### Example Walkthroughs - cuda_bindings
 
 | Example | Walkthrough | Description | Status |
 |---------|-------------|-------------|--------|
-| 0_Introduction/vectorAddDrv_test.py | WALKTHROUGH_vectorAddDrv.md | Low-level driver API vector addition | 🔄 Planned |
-| 3_CUDA_Features/simpleCudaGraphs_test.py | WALKTHROUGH_simpleCudaGraphs_low.md | CUDA graphs with driver API | 🔄 Planned |
+| [vectorAddMMAP_test.py](../cuda_bindings/examples/0_Introduction/vectorAddMMAP_test.py) | [cuda_bindings/WALKTHROUGH_vectorAddMMAP.md](./cuda_bindings/WALKTHROUGH_vectorAddMMAP.md) | Virtual memory management with multi-device striping | ✅ Complete |
+| [simpleP2P_test.py](../cuda_bindings/examples/0_Introduction/simpleP2P_test.py) | [cuda_bindings/WALKTHROUGH_simpleP2P.md](./cuda_bindings/WALKTHROUGH_simpleP2P.md) | Peer-to-peer GPU memory access | ✅ Complete |
+| 0_Introduction/vectorAddDrv_test.py | cuda_bindings/WALKTHROUGH_vectorAddDrv.md | Low-level driver API vector addition | 🔄 Planned |
+| 3_CUDA_Features/simpleCudaGraphs_test.py | cuda_bindings/WALKTHROUGH_simpleCudaGraphs_low.md | CUDA graphs with driver API | 🔄 Planned |
 
 ---
 
@@ -60,10 +66,13 @@ All documentation follows the philosophy outlined in [Architecture.md](https://m
 
 Start with the architecture documents to get a high-level understanding:
 
-1. Read [ARCHITECTURE_cuda_core.md](./ARCHITECTURE_cuda_core.md) for the overall system design
-2. Pick an example walkthrough like [WALKTHROUGH_vector_add.md](./WALKTHROUGH_vector_add.md)
-3. Follow along with the source code open in your editor
-4. Use the clickable links to jump to specific code sections
+1. **High-Level API**: Read [cuda_core/ARCHITECTURE_cuda_core.md](./cuda_core/ARCHITECTURE_cuda_core.md) for the Pythonic API design
+2. **Low-Level Bindings**: Read [cuda_bindings/ARCHITECTURE_cuda_bindings.md](./cuda_bindings/ARCHITECTURE_cuda_bindings.md) for the Cython bindings layer
+3. Pick an example walkthrough:
+   - [cuda_core/WALKTHROUGH_vector_add.md](./cuda_core/WALKTHROUGH_vector_add.md) - High-level API
+   - [cuda_bindings/WALKTHROUGH_simpleP2P.md](./cuda_bindings/WALKTHROUGH_simpleP2P.md) - Low-level bindings
+4. Follow along with the source code open in your editor
+5. Use the clickable links to jump to specific code sections
 
 ### For Debugging
 
@@ -240,17 +249,28 @@ cuda-python/
 │   │   ├── _module.py            # Kernel loading
 │   │   ├── _launcher.pyx         # Kernel launch (Cython)
 │   │   └── _utils/               # Utilities
-│   └── examples/                 # High-level examples
+│   ├── examples/                 # High-level examples
+│   └── tests/                    # High-level tests
 ├── cuda_bindings/
 │   ├── cuda/bindings/
-│   │   ├── cydriver.pyx          # Driver API bindings
-│   │   ├── cyruntime.pyx         # Runtime API bindings
-│   │   └── cynvrtc.pyx           # NVRTC bindings
+│   │   ├── cydriver.pyx.in       # Driver API bindings (template)
+│   │   ├── cyruntime.pyx.in      # Runtime API bindings (template)
+│   │   ├── cynvrtc.pyx.in        # NVRTC bindings (template)
+│   │   ├── driver.py             # Driver API wrappers
+│   │   ├── runtime.py            # Runtime API wrappers
+│   │   └── nvrtc.py              # NVRTC wrappers
 │   └── examples/                 # Low-level examples
 └── claude/                       # 📚 THIS DOCUMENTATION
-    ├── README.md                 # This file
-    ├── ARCHITECTURE_cuda_core.md
-    └── WALKTHROUGH_*.md
+    ├── README.md                 # This file (index)
+    ├── cuda_core/                # High-level API docs
+    │   ├── ARCHITECTURE_cuda_core.md
+    │   ├── WALKTHROUGH_vector_add.md
+    │   ├── WALKTHROUGH_multi_gpu.md
+    │   └── WALKTHROUGH_memory_ipc.md
+    └── cuda_bindings/            # Low-level bindings docs
+        ├── ARCHITECTURE_cuda_bindings.md
+        ├── WALKTHROUGH_vectorAddMMAP.md
+        └── WALKTHROUGH_simpleP2P.md
 ```
 
 ### Common Patterns
@@ -323,5 +343,12 @@ Found an error or have suggestions? Please:
 
 **Navigation:**
 - [← Back to Repository Root](../README.md)
-- [Architecture: cuda_core →](./ARCHITECTURE_cuda_core.md)
-- [Walkthrough: vector_add →](./WALKTHROUGH_vector_add.md)
+- **cuda_core Documentation:**
+  - [Architecture: cuda_core →](./cuda_core/ARCHITECTURE_cuda_core.md)
+  - [Walkthrough: vector_add →](./cuda_core/WALKTHROUGH_vector_add.md)
+  - [Walkthrough: multi_gpu →](./cuda_core/WALKTHROUGH_multi_gpu.md)
+  - [Walkthrough: memory_ipc →](./cuda_core/WALKTHROUGH_memory_ipc.md)
+- **cuda_bindings Documentation:**
+  - [Architecture: cuda_bindings →](./cuda_bindings/ARCHITECTURE_cuda_bindings.md)
+  - [Walkthrough: vectorAddMMAP →](./cuda_bindings/WALKTHROUGH_vectorAddMMAP.md)
+  - [Walkthrough: simpleP2P →](./cuda_bindings/WALKTHROUGH_simpleP2P.md)
